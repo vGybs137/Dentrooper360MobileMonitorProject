@@ -4,14 +4,14 @@
   "version": "0.0.0",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=24.22.1 <25"
   },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "test": "node --test \"src/lib/monitoring/__tests__/*.test.js\"",
+    "test": "node scripts/run-tests.js",
     "typecheck": "tsc -p tsconfig.checkjs.json",
     "preview": "vite preview"
   },

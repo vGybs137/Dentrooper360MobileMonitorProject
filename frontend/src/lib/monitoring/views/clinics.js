@@ -86,7 +86,10 @@ function clinicRow(snapshot, customer, { now, stale, authStats }) {
   };
 }
 
-/** Clinic inventory across every module. */
+/**
+ * Clinic inventory across every module.
+ * Healthy-clinic counts use `clinicHealth`, the same roll-up as Overview.
+ */
 export function buildClinics(snapshot, options = {}) {
   const {
     filters = {},
@@ -124,7 +127,7 @@ export function buildClinics(snapshot, options = {}) {
       display: formatNumber(healthy),
       state: healthy === rows.length ? HEALTH.HEALTHY : HEALTH.DEGRADED,
       context: `${formatDecimal(rows.length ? (healthy / rows.length) * 100 : 0, 0)}% of clinics`,
-      tooltip: "Every monitored signal inside its threshold and telemetry fresh.",
+      tooltip: "Clinics whose operational health is healthy: service reachability, Core connectivity, sync freshness, backlog, license and security activity, with fresh telemetry.",
     },
     {
       id: "degraded",

@@ -22,8 +22,8 @@ import {
 } from "lucide-react";
 
 /**
- * Application navigation. Phase 0 ships Overview and Settings; every other
- * module is routed to a consistent placeholder so navigation is final.
+ * Application navigation for the local mock console. Every listed module is
+ * implemented and routed.
  */
 export const NAV_GROUPS = [
   {

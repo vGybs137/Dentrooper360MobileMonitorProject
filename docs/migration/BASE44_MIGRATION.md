@@ -31,4 +31,4 @@ A fresh clone must install and run from `frontend/` with npm only. The console m
 
 ## Remaining work after independence
 
-Confirmed unused Base44-era template packages were removed during dependency hardening. Production authentication, the HTTP provider and backend services remain later phases.
+Confirmed unused Base44-era template packages were removed during dependency hardening. Production authentication, the HTTP provider and backend services remain later work.

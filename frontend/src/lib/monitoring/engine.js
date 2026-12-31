@@ -500,7 +500,7 @@ export class SimulationEngine {
     for (const listener of this.listeners) listener();
   }
 
-  /** Compatibility projection used by the Phase 0 overview counters. */
+  /** Compatibility projection of per-clinic outbox totals. */
   legacyOutbox() {
     return this.customers.map((customer) => {
       const remote = this.queues[OUTBOX_KIND.REMOTE].byClinic[customer.id];

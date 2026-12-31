@@ -206,7 +206,7 @@ export const AUTH_EVENT_REGISTRY = [
   { type: "RegistrationRecoveryReuseDetected", label: "Registration recovery reuse detected", category: AUTH_CATEGORY.RECOVERY, outcome: "failure", severity: SEVERITY.CRITICAL, risk: AUTH_RISK.HIGH, securityRelevant: true },
 ];
 
-/** Reserved for later phases — listed so the registry shape does not change. */
+/** Reserved for later work — listed so the registry shape does not change. */
 export const AUTH_RESERVED_EVENT_TYPES = ["RoleChanged", "PermissionChanged", "AuthorizationDenied"];
 
 export const AUTH_EVENT_TYPES = AUTH_EVENT_REGISTRY.map((entry) => entry.type);

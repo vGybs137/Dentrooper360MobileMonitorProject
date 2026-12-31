@@ -6,7 +6,7 @@ All data is produced by the seeded simulation engine behind `createMockProvider`
 
 ## Requirements
 
-- Node.js 20+
+- Node.js 24.22.1 (`>=24.22.1 <25`)
 - npm
 
 ## Commands

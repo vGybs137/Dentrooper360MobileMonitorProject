@@ -3,6 +3,7 @@ import { formatCompact, formatDecimal, formatNumber } from "../format.js";
 import { COMPONENT, HEALTH, INCIDENT_STATUS, SEVERITY, SEVERITY_ORDER, getRange } from "./contracts.js";
 import { THRESHOLDS, computeHealth, higherIsBetter, isStale, lowerIsBetter } from "./health.js";
 import { seriesFor, sumSeries } from "./metrics.js";
+import { buildClinics } from "./views/clinics.js";
 
 /**
  * Presentation-ready view models built from a monitoring snapshot.
@@ -108,33 +109,22 @@ export function buildOverview(snapshot, options = {}) {
     pendingRecords,
   });
 
-  const clinics = snapshot.customers
-    .filter((customer) => !customerId || customer.id === customerId)
-    .map((customer) => {
-      const clinicPending = snapshot.outbox.find((entry) => entry.customerId === customer.id)?.pending ?? 0;
-      const clinicHealth = computeHealth({
-        now,
-        seed,
-        customerId: customer.id,
-        scenarioKey,
-        lastTelemetryAt: snapshot.lastTickAt,
-        staleNow: realNow,
-        staleAfterMs,
-        services: snapshot.services,
-        pendingRecords: clinicPending,
-      });
-      return {
-        id: customer.id,
-        name: customer.name,
-        region: customer.region,
-        plan: customer.plan,
-        health: clinicHealth.overall,
-        devices: snapshot.devices.filter((device) => device.customerId === customer.id).length,
-        pendingSync: clinicPending,
-        lastSeenAt: customer.lastSeenAt,
-        href: "/clinics",
-      };
-    });
+  // Clinic counts use the same operational health roll-up as the Clinics page.
+  // Estate component health above remains `computeHealth`.
+  const clinicInventory = buildClinics(snapshot, { realNow, staleAfterMs, pageSize: snapshot.customers.length });
+  const clinics = clinicInventory.all
+    .filter((clinic) => !customerId || clinic.id === customerId)
+    .map((clinic) => ({
+      id: clinic.id,
+      name: clinic.name,
+      region: clinic.region,
+      plan: clinic.plan,
+      health: clinic.health,
+      devices: clinic.devices,
+      pendingSync: clinic.pending,
+      lastSeenAt: clinic.lastMobileSyncAt,
+      href: "/clinics",
+    }));
 
   const scopedDevices = customerId ? snapshot.devices.filter((device) => device.customerId === customerId) : snapshot.devices;
   const validSessions = scopedDevices.filter((device) => device.sessionValid).length;
@@ -175,7 +165,7 @@ export function buildOverview(snapshot, options = {}) {
       display: formatNumber(healthyClinics),
       state: healthyClinics === clinics.length ? HEALTH.HEALTHY : HEALTH.DEGRADED,
       context: `${formatNumber(clinics.length)} total`,
-      tooltip: "Clinics whose every monitored component is inside its healthy thresholds.",
+      tooltip: "Clinics whose operational health is healthy: service reachability, Core connectivity, sync freshness, backlog, license and security activity, with fresh telemetry.",
       href: "/clinics",
     },
     {
@@ -184,8 +174,8 @@ export function buildOverview(snapshot, options = {}) {
       value: degradedClinics,
       display: formatNumber(degradedClinics),
       state: degradedClinics === 0 ? HEALTH.HEALTHY : HEALTH.DEGRADED,
-      context: "degraded, unhealthy or unreachable",
-      tooltip: "Clinics with at least one degraded, unhealthy, unreachable or unknown component.",
+      context: "not healthy",
+      tooltip: "Clinics whose operational health is degraded, unhealthy, unreachable or unknown. This count is every clinic that is not healthy.",
       href: "/clinics",
     },
     {

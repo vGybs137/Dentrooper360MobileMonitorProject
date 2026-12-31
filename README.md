@@ -22,7 +22,7 @@ The approved structure does not use Nx, Turborepo or npm workspaces. Install and
 
 ## Getting started
 
-Node.js 20 or later and npm are required.
+Node.js 24.22.1 (24.x LTS) and npm are required. The verified runtime is Node.js 24.22.1. Use the repository `.nvmrc` / `.node-version` files.
 
 ```bash
 cd frontend
@@ -50,6 +50,6 @@ Simulation uses one seeded mock provider and **63** scenarios. The mock provider
 - [`docs/migration/IMPLEMENTATION_REPORT.md`](docs/migration/IMPLEMENTATION_REPORT.md) — foundation migration results
 - [`docs/security/DEPENDENCY_SECURITY.md`](docs/security/DEPENDENCY_SECURITY.md) — dependency audit assessment
 
-## Later phases
+## Later work
 
 Backend implementation, database schema, telemetry ingestion and production authentication are out of scope for this repository foundation. Those directories currently contain documentation only.

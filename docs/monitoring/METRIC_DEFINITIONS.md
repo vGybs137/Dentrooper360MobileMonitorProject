@@ -76,6 +76,8 @@ Thresholds live in `health.js` (`THRESHOLDS`):
 - `lowerIsBetter`: API error rate, sync backlog records, P95 latency budgets.
 - A stale feed (`ageMs > staleAfterMs`) forces `unknown`; it can never be healthy.
 - Roll-up order: `unreachable` > `unhealthy` > `degraded` > `unknown` > `healthy` (`HEALTH_RANK`).
+- Clinic operational health is `clinicHealth()`. Overview “Healthy clinics” and Clinics “Healthy clinics” use this same roll-up for the same snapshot clock and telemetry staleness: service reachability, Core connectivity, sync freshness, backlog, license and security activity.
+- Estate component health is `computeHealth()`. That roll-up covers Backend API, remote database, sync engine and Windows service fleet. It is a different population from clinic operational health and is not used for the healthy-clinic counts.
 
 ## 6. Percentile rules
 

@@ -4,9 +4,11 @@ This is a local mock development environment. No Base44 account, API key or host
 
 ## Requirements
 
-- Node.js 20 or later
+- Node.js 24.22.1, the verified 24.x LTS runtime (`engines`: `>=24.22.1 <25`)
 - npm 10 or later recommended
 - Git
+
+The repository pins this runtime in `.nvmrc` and `.node-version`. GitHub Actions reads `.nvmrc`. Compatibility with Node.js 20 is not claimed: Node 20 is end-of-life, and the previous CI job used Node 20 while local verification used Node 24.
 
 Confirm with:
 

@@ -23,6 +23,7 @@ The repository does not use Nx, Turborepo or npm workspaces. The frontend keeps 
 - Tailwind and the existing monitoring design system
 - JavaScript with JSDoc contracts
 - Static SPA hosting. TanStack Start and Cloudflare Workers were removed because SSR was already disabled and the monitoring routes use no server functions
+- Node.js 24.22.1 LTS. Fonts are served from `frontend/public/fonts/`
 
 ## Data flow
 

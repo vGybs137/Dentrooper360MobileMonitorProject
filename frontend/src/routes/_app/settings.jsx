@@ -116,7 +116,7 @@ function SettingsPage() {
 
       <SettingsSection
         title="Data source"
-        description="Phase 0 runs entirely on the local simulation. No production telemetry is collected or transmitted."
+        description="This local mock console runs entirely on the simulation. No production telemetry is collected or transmitted."
         actions={<SimulatedBadge />}
       >
         <SettingsRow label="Provider" description="Replaceable data provider behind the monitoring UI.">

@@ -59,7 +59,7 @@ export function MobilePerformanceCard({ data, status = "ready" }) {
         </div>
       )}
       <p className="mt-2 text-[10.5px] leading-relaxed text-muted-foreground">
-        Frame rate, dropped frames, memory profiling, battery profiling and freeze detection are reserved for Phase 3.
+        Frame rate, dropped frames, memory profiling, battery profiling and freeze detection are not collected by this console.
       </p>
     </ChartCard>
   );

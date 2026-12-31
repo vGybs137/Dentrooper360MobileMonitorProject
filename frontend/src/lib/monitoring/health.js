@@ -211,9 +211,13 @@ export function computeHealth({
 }
 
 /**
- * Clinic health roll-up across every module: service reachability, Core
- * connectivity, synchronization freshness, queue depth, license and security
- * activity. Missing telemetry is reported as `unknown`, never healthy.
+ * Authoritative clinic operational health. Overview and Clinics both use this
+ * roll-up for the same snapshot clock and telemetry staleness. Estate
+ * component health remains `computeHealth`, which is a different population.
+ *
+ * Signals: service reachability, Core connectivity, synchronization freshness,
+ * queue depth, license and security activity. Missing telemetry is `unknown`,
+ * never healthy.
  */
 export function clinicHealth({
   clinic,

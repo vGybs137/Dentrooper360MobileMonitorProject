@@ -14,7 +14,7 @@ export function IncidentsCard({ incidents, clinics, now, onSelect, status = "rea
     <ChartCard
       title="Active incidents"
       description="Detected automatically from telemetry thresholds"
-      tooltip="Incidents open right now. Detection only in Phase 0: assignment, acknowledgement and resolution workflows arrive later."
+      tooltip="Incidents open right now. Detection only: assignment, acknowledgement and resolution workflows are not part of this console."
       status={status}
       skeletonRows={3}
       actions={

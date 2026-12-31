@@ -24,10 +24,11 @@
 
 - Work on feature or refactor branches.
 - Keep migration stages in separate commits.
-- Do not merge to `main` or push unless explicitly authorized.
+- Do not merge to `main` unless explicitly authorized.
 
 ## Package management
 
 - Use npm and the lockfile in `frontend/`.
 - CI installs with `npm ci`.
+- Use Node.js 24.22.1. See `.nvmrc` and `frontend/package.json` `engines`.
 - Do not introduce Nx, Turborepo or npm workspaces unless a later task approves them.
