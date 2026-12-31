@@ -36,6 +36,7 @@ From `frontend/`:
 | `npm run dev` | Vite development server |
 | `npm test` | `node:test` suites for the monitoring data layer |
 | `npm run lint` | ESLint |
+| `npm run typecheck` | Progressive `checkJs` over stable monitoring modules |
 | `npm run build` | Production SPA build into `dist/` |
 | `npm run preview` | Serve the production build with nested-route fallback |
 

@@ -6,6 +6,7 @@ Single sources of truth for this repository. Do not copy these documents into ot
 
 - [`architecture/REPOSITORY.md`](architecture/REPOSITORY.md) — monorepo layout and boundaries
 - [`development/SETUP.md`](development/SETUP.md) — local setup
+- [`development/STANDARDS.md`](development/STANDARDS.md) — naming, formatting and secret rules
 - [`migration/BASE44_MIGRATION.md`](migration/BASE44_MIGRATION.md) — extraction from the Base44 export
 - [`migration/IMPLEMENTATION_REPORT.md`](migration/IMPLEMENTATION_REPORT.md) — foundation migration results
 - [`security/DEPENDENCY_SECURITY.md`](security/DEPENDENCY_SECURITY.md) — npm audit assessment

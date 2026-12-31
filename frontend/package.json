@@ -3,12 +3,16 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint . --quiet",
     "lint:fix": "eslint . --fix",
     "test": "node --test \"src/lib/monitoring/__tests__/*.test.js\"",
+    "typecheck": "tsc -p tsconfig.checkjs.json",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -86,6 +90,7 @@
     "globals": "^15.14.0",
     "postcss": "^8.5.3",
     "tailwindcss": "^3.4.17",
+    "typescript": "^7.1.2",
     "vite": "~8.2.6"
   },
   "overrides": {
