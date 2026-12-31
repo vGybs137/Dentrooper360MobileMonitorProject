@@ -36,7 +36,7 @@ From `frontend/`:
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | Vite development server |
-| `npm test` | `node:test` suites for the monitoring data layer |
+| `npm test` | Discovers `src/lib/monitoring/__tests__/*.test.js` and runs the `node:test` suites |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Progressive `checkJs` over stable monitoring modules |
 | `npm run build` | Production SPA build into `dist/` |

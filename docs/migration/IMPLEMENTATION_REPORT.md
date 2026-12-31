@@ -24,8 +24,9 @@ Backend, database, contracts and infrastructure directories contain documentatio
 | 8 | `62ff853` | Correct clinic mobile ages, duplicate `ago` labels and stale console copy |
 | 9 | `9ed6a2b` | Record regression results, remaining limitations and technical debt |
 | 10 | `c1a0a74` | Record the stage 9 verification commit |
+| 11 | `3a8dee9` | Apply foundation acceptance corrections for CI, runtime, clinic health and fonts |
 
-Acceptance corrections for FND-001 through FND-005 are recorded in the commit that follows `c1a0a74` on this branch.
+This report follows `3a8dee9` on `refactor/monorepo-foundation`.
 
 ## Architecture decisions
 
@@ -48,7 +49,7 @@ Runtime network inspection of the production preview at `http://localhost:4173` 
 
 GitHub Actions run `52973940639` failed during `npm test` because the quoted glob in the previous test script was not expanded on Linux.
 
-`npm test` now runs `frontend/scripts/run-tests.js`, which lists `src/lib/monitoring/__tests__/*.test.js` and passes the explicit file list to `node --test`. The command fails if no test files are discovered.
+`npm test` now runs `frontend/scripts/run-tests.js`, which lists `src/lib/monitoring/__tests__/*.test.js` and passes the explicit file list to `node --test`. The command fails if no test files are discovered, if fewer than 18 test files are found, or if fewer than 175 tests pass.
 
 ### FND-002 — Runtime version consistency
 
@@ -88,13 +89,22 @@ Commands below were run from `frontend/` on Node.js `v24.22.1` and npm `11.19.1`
 
 The previous verified suite had 170 tests. Five tests were added for Overview/Clinics health consistency. No existing tests were removed.
 
-Linux test discovery is covered by the GitHub Actions Ubuntu job. Local verification ran on Windows.
+Local verification ran on Windows with Node.js 24.22.1 and discovered 18 files and 175 passing tests. GitHub Actions then executed the same `npm test` command on `ubuntu-latest` and `windows-latest`.
 
 ### GitHub Actions
 
-The first push of this branch produced run `52973940639`, which failed at `npm test` after lint. Type-check and production build were skipped.
+The first push of this branch produced run [`52973940639`](https://github.com/vGybs137/Dentrooper360MobileMonitorProject/actions/runs/52973940639) on `c1a0a74`. The Ubuntu job failed at `npm test`. Type-check and production build were skipped.
 
-The replacement workflow runs on `ubuntu-latest` and `windows-latest` with Node.js from `.nvmrc`, then `npm ci`, lint, test, typecheck, production build and `npm audit`. The correction commit is intended for `refactor/monorepo-foundation`. Actual replacement-run results are recorded after that push.
+Correction commit `3a8dee9` produced run [`52976506283`](https://github.com/vGybs137/Dentrooper360MobileMonitorProject/actions/runs/52976506283) on `refactor/monorepo-foundation`. Both matrix jobs completed successfully:
+
+| Job | Test | Type-check | Production build | Job result |
+| --- | --- | --- | --- | --- |
+| `frontend (ubuntu-latest)` job `164024971396` | success | success | success | success |
+| `frontend (windows-latest)` job `164024971811` | success | success | success | success |
+
+Lint, `npm ci` and `npm audit` also succeeded on both jobs. The run duration was 57 seconds. The only annotations were GitHub’s Node.js 20 deprecation warning for `actions/checkout@v4` and `actions/setup-node@v4`, which were forced onto Node.js 24.
+
+GitHub job logs require a signed-in session and were not transcribed here. The Ubuntu and Windows Test steps succeeded for the same discovery command that executed 175 tests locally on Windows. The current discovery script fails if fewer than 18 files or 175 passing tests are executed, so a later reduction in coverage cannot pass CI.
 
 ### Browser verification
 
