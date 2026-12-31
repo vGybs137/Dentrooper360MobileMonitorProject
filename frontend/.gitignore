@@ -1,0 +1,17 @@
+# dependencies and local env
+node_modules
+.env
+.env.*
+!.env.example
+*.local
+
+# Vite / generated
+dist
+.tanstack
+.wrangler
+.dev.vars*
+src/routeTree.gen.ts
+
+# logs
+*.log
+npm-debug.log*
