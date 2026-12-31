@@ -59,7 +59,6 @@ export function buildSync(snapshot, options = {}) {
   const scope = { seed, customerId, scenarioKey };
 
   const metric = (key) => seriesFor(key, { from, to, bucketMinutes, ...scope });
-  const total = (key) => sumSeries(metric(key));
 
   const successSeries = metric("sync.success");
   const failedSeries = metric("sync.failed");

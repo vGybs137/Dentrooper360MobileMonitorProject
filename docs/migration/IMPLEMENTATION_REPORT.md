@@ -10,12 +10,12 @@ This report is updated as each independently verifiable stage lands. Final regre
 2. Frontend relocation into `frontend/` with history-preserving renames.
 3. Ignore-path repairs for generated files and local env.
 4. Base44 removal and conversion to an independent TanStack Router SPA.
+5. Documentation and monorepo boundaries.
+6. Repository standards, progressive `checkJs` type checking and frontend CI.
+7. Lint configuration repair, unused-code cleanup and dependency hardening.
 
 ## Pending stages
 
-- Documentation and monorepo boundaries
-- Repository standards and CI
-- Lint, type-check and dependency hardening
 - Confirmed display-defect corrections
 - Full regression verification
 

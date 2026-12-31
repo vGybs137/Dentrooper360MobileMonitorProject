@@ -2,7 +2,7 @@ import { CHART_COLORS } from "../../chart-theme.js";
 import { formatNumber, formatPercent } from "../../format.js";
 import { DEVICE_REPORTING, DEVICE_REPORTING_LABEL, HEALTH, getRange } from "../contracts.js";
 import { ratePercent, round } from "../api-metrics.js";
-import { deviceReporting, deviceState } from "../observability.js";
+import { deviceState } from "../observability.js";
 import { countBy, distribution, queryList, telemetryBlock, windowFor } from "./shared.js";
 
 const STATE_COLORS = {
@@ -117,7 +117,7 @@ export function buildDevices(snapshot, { filters = {}, sort = { key: "lastTeleme
 }
 
 /** Device drill-down: memberships, pairing history, security, sync, local database and errors. */
-export function buildDeviceDetail(snapshot, deviceId, { rangeKey, realNow = Date.now() } = {}) {
+export function buildDeviceDetail(snapshot, deviceId, { rangeKey } = {}) {
   const device = snapshot.devices.find((item) => item.id === deviceId);
   if (!device) return null;
   const range = getRange(rangeKey);

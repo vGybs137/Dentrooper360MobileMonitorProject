@@ -35,10 +35,7 @@ export function buildMobile(
   {
     rangeKey,
     customerId = null,
-    filters = {},
     sort = { key: "occurrences", dir: "desc" },
-    page = 1,
-    pageSize = 10,
     errorFilters = {},
     errorPage = 1,
     errorPageSize = 10,
@@ -181,7 +178,7 @@ export function buildMobile(
 }
 
 /** One error group: occurrences, affected devices and versions, samples and related events. */
-export function buildErrorGroupDetail(snapshot, groupId, { rangeKey, realNow = Date.now() } = {}) {
+export function buildErrorGroupDetail(snapshot, groupId, { rangeKey } = {}) {
   const range = getRange(rangeKey);
   const { from, to } = windowFor(range, snapshot.clock);
   const errors = snapshot.mobileErrors.filter((error) => error.occurredAt >= from && error.occurredAt <= to);

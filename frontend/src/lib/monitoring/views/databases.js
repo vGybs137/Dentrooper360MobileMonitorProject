@@ -225,7 +225,7 @@ export function buildDatabases(
 }
 
 /** One database: recent operations, connectivity, migrations and unsupported metrics. */
-export function buildDatabaseDetail(snapshot, instanceId, { rangeKey, realNow = Date.now() } = {}) {
+export function buildDatabaseDetail(snapshot, instanceId, { rangeKey } = {}) {
   const instance = snapshot.dbInstances.find((item) => item.id === instanceId);
   if (!instance) return null;
   const range = getRange(rangeKey);

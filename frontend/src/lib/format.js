@@ -112,11 +112,6 @@ export function formatAxisTime(timestamp, bucketMinutes = 60) {
   }).format(new Date(timestamp));
 }
 
-export function formatRangeLabel(from, to, bucketMinutes) {
-  const sameDay = new Date(from).getUTCDate() === new Date(to).getUTCDate();
-  return sameDay ? `${formatAxisTime(from, 60)} – ${formatDateTime(to)} ${DISPLAY_TIME_ZONE}` : `${formatDateTime(from)} – ${formatDateTime(to)} ${DISPLAY_TIME_ZONE}`;
-}
-
 export function formatValueWithUnit(value, unit) {
   if (value === null || value === undefined) return "—";
   return unit ? `${formatNumber(value)} ${unit}` : formatNumber(value);

@@ -122,7 +122,7 @@ function BackendApiPage() {
       ) : null}
 
       <div className="grid gap-2.5 xl:grid-cols-[1.6fr_1fr]">
-        <ChartCardWrapper data={data} status={status} />
+        <ChartCardWrapper data={data} />
         <ApiRuntimeCard data={data} status={status} />
       </div>
 
@@ -164,7 +164,7 @@ function BackendApiPage() {
 }
 
 /** Sources breakdown rendered as a compact card beside the runtime panel. */
-function ChartCardWrapper({ data, status }) {
+function ChartCardWrapper({ data }) {
   return (
     <section className="rounded-md border border-border bg-card">
       <header className="border-b border-border px-4 py-3">

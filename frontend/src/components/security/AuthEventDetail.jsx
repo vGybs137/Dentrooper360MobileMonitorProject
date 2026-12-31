@@ -23,7 +23,7 @@ function Rows({ entries }) {
  * Source columns and monitoring-derived classification are shown in separate
  * sections so the original audit data is never confused with an inference.
  */
-export function AuthEventDetail({ record, related = [], clinics = [], onClose, onSelectRelated }) {
+export function AuthEventDetail({ record, related = [], onClose, onSelectRelated }) {
   if (!record) return null;
 
   return (

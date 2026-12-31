@@ -11,7 +11,7 @@ const COLOR_HEX = Object.fromEntries(Object.entries(SPAN_COMPONENT_COLOR).map(([
  * parallel spans sit side by side instead of stacking. Gaps are drawn as
  * uninstrumented time, never as a span.
  */
-export function TraceWaterfall({ rows, durationMs, gaps = [], collapsed, onToggle, selectedSpanId, onSelectSpan }) {
+export function TraceWaterfall({ rows, durationMs, gaps = [], onToggle, selectedSpanId, onSelectSpan }) {
   const total = Math.max(1, durationMs);
   return (
     <div className="rounded border border-border">

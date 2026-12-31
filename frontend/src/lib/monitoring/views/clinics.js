@@ -4,7 +4,7 @@ import { HEALTH, LICENSE_STATUS, OUTBOX_KIND, SEVERITY, SEVERITY_ORDER, SYNC_STA
 import { THRESHOLDS, clinicHealth, worstState } from "../health.js";
 import { servicesForClinic } from "../catalog.js";
 import { worstRisk } from "../auth-events.js";
-import { seriesFor, sumSeries } from "../metrics.js";
+import { seriesFor } from "../metrics.js";
 import { countBy, queryList, sumBy, telemetryBlock, windowFor } from "./shared.js";
 
 const AUTH_WINDOW_MS = 60 * 60_000;

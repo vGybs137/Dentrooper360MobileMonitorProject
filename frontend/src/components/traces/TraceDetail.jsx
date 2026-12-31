@@ -5,6 +5,7 @@ import { StatusBadge } from "@/components/monitoring/StatusBadge";
 import { TraceWaterfall } from "@/components/traces/TraceWaterfall";
 import { SpanDetail } from "@/components/traces/SpanDetail";
 import { SPAN_COMPONENT_LABEL, TRACE_KIND_LABEL, TRACE_STATUS, TRACE_STATUS_LABEL } from "@/lib/monitoring/contracts";
+import { flattenTree, selfTime } from "@/lib/monitoring/trace-model";
 import { formatClock, formatDuration, formatNumber, formatPercent } from "@/lib/format";
 
 const STATE_BY_TRACE = { [TRACE_STATUS.OK]: "healthy", [TRACE_STATUS.ERROR]: "unhealthy", [TRACE_STATUS.INCOMPLETE]: "degraded" };
@@ -13,6 +14,10 @@ export function TraceDetail({ detail, open, onOpenChange }) {
   const [collapsed, setCollapsed] = useState(() => new Set());
   const [selectedSpanId, setSelectedSpanId] = useState(null);
 
+  const rows = useMemo(() => {
+    if (!detail?.roots) return detail?.rows ?? [];
+    return flattenTree(detail.roots, collapsed).map((row) => ({ ...row, selfMs: Math.round(selfTime(row)) }));
+  }, [detail, collapsed]);
   const selectedSpan = useMemo(() => (detail ? detail.rows.find((row) => row.spanId === selectedSpanId) ?? null : null), [detail, selectedSpanId]);
   if (!detail) return null;
 
@@ -98,10 +103,9 @@ export function TraceDetail({ detail, open, onOpenChange }) {
 
       <DetailSection title="Waterfall">
         <TraceWaterfall
-          rows={detail.rows}
+          rows={rows}
           durationMs={trace.durationMs}
           gaps={geometry.gaps}
-          collapsed={collapsed}
           onToggle={toggle}
           selectedSpanId={selectedSpanId}
           onSelectSpan={(row) => setSelectedSpanId(row.spanId)}

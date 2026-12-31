@@ -2,7 +2,7 @@ import { CHART_COLORS } from "../../chart-theme.js";
 import { formatNumber, formatPercent } from "../../format.js";
 import { HEALTH, LICENSE_ELIGIBILITY, LICENSE_ELIGIBILITY_LABEL, LICENSE_PRODUCT, getRange } from "../contracts.js";
 import { seriesFor, sumSeries } from "../metrics.js";
-import { ratePercent, round } from "../api-metrics.js";
+import { ratePercent } from "../api-metrics.js";
 import { eligibilityFor } from "../observability.js";
 import { countBy, distribution, queryList, telemetryBlock, windowFor } from "./shared.js";
 

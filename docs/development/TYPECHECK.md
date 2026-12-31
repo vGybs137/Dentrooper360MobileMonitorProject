@@ -33,4 +33,4 @@ Good next candidates, once they type-check cleanly:
 - `src/lib/monitoring/metrics.js`
 - other pure view helpers
 
-UI components should wait until unused template primitives are gone and JSDoc on props is consistent.
+UI components should wait until JSDoc on props is consistent. Unused template primitives have already been removed.

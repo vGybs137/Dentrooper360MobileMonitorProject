@@ -44,7 +44,7 @@ function DeviceDetailPage() {
   const { deviceId } = Route.useParams();
   const [rangeKey] = useState("24h");
 
-  const { data, isLoading, isError, error, refetch } = useMonitoringQuery(["device-detail", deviceId, rangeKey], () =>
+  const { data, isError, error, refetch } = useMonitoringQuery(["device-detail", deviceId, rangeKey], () =>
     provider.getDeviceDetail({ deviceId, rangeKey }),
   );
 

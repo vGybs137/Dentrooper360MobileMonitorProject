@@ -133,7 +133,6 @@ function AuthSecurityPage() {
       <AuthEventDetail
         record={selected}
         related={related}
-        clinics={data.clinicsForFilter}
         onClose={() => setSelected(null)}
         onSelectRelated={(record) => setSelected(record)}
       />

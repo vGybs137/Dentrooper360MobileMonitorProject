@@ -20,7 +20,7 @@ const MODULE_COLORS = {
  * never content. Definitions are shipped with the figures so a number cannot be
  * read as something else.
  */
-export function buildUsage(snapshot, { rangeKey = "7d", filters = {}, realNow = Date.now(), staleAfterMs = 180_000 } = {}) {
+export function buildUsage(snapshot, { filters = {}, realNow = Date.now(), staleAfterMs = 180_000 } = {}) {
   const telemetry = telemetryBlock(snapshot, { realNow, staleAfterMs });
   const usage = snapshot.usage ?? { days: [] };
   const days = usage.days ?? [];
