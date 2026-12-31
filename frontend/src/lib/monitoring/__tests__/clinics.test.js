@@ -79,3 +79,17 @@ test("clinic detail aggregates sync, queues, security, devices, service and even
 test("an unknown clinic returns no detail", () => {
   assert.equal(buildClinicDetail(snapshot, "cust_missing", { rangeKey: "24h", realNow: NOW }), null);
 });
+
+test("clinic last mobile age is a duration derived from last seen, not a timestamp", () => {
+  const data = buildClinics(snapshot, { realNow: NOW });
+  assert.ok(data.all.length > 0);
+  for (const clinic of data.all) {
+    if (clinic.lastMobileSyncAt) {
+      assert.equal(clinic.lastMobileSyncAgeMs, snapshot.clock - clinic.lastMobileSyncAt);
+      assert.ok(clinic.lastMobileSyncAgeMs >= 0);
+      assert.ok(clinic.lastMobileSyncAgeMs < clinic.lastMobileSyncAt, "age must not be the raw last-seen timestamp");
+    } else {
+      assert.equal(clinic.lastMobileSyncAgeMs, null);
+    }
+  }
+});

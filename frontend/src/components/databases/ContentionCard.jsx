@@ -31,7 +31,7 @@ export function ContentionCard({ data, status, className }) {
                   <span className="tnum text-[11px] text-muted-foreground">
                     wait {formatDuration(event.waitMs)} · {formatDuration(event.durationMs)}
                   </span>
-                  <span className="tnum text-[10.5px] text-muted-foreground">{formatAge(Math.max(0, data.generatedAt - event.occurredAt))} ago</span>
+                  <span className="tnum text-[10.5px] text-muted-foreground">{formatAge(Math.max(0, data.generatedAt - event.occurredAt))}</span>
                 </div>
               ))}
             </div>

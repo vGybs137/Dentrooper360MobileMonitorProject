@@ -49,7 +49,7 @@ export function CrashTable({ data, sort, onSortChange, page, onPageChange, onSel
       key: "lastAt",
       header: "Last seen",
       align: "right",
-      render: (row) => <span className="tnum text-[11px] text-muted-foreground">{formatAge(Math.max(0, data.generatedAt - row.lastAt))} ago</span>,
+      render: (row) => <span className="tnum text-[11px] text-muted-foreground">{formatAge(Math.max(0, data.generatedAt - row.lastAt))}</span>,
     },
   ];
 

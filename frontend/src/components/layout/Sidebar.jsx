@@ -60,7 +60,7 @@ export function SidebarFooter() {
     <div className="border-t border-sidebar-border px-3 py-2.5">
       <div className="flex items-center gap-1.5 text-[10.5px] text-muted-foreground">
         <Activity className="h-3 w-3" aria-hidden="true" />
-        <span>Phase 0 · Foundation</span>
+        <span>Local mock console</span>
       </div>
       <p className="mt-0.5 text-[10px] leading-tight text-muted-foreground/70">Internal tool · simulated telemetry</p>
     </div>

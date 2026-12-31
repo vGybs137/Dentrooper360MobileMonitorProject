@@ -69,7 +69,7 @@ export function QueryPerformanceTable({ data, sort, onSortChange, page, onPageCh
       key: "lastSeenAt",
       header: "Last seen",
       align: "right",
-      render: (row) => <span className="tnum text-[11px] text-muted-foreground">{formatAge(Math.max(0, data.generatedAt - row.lastSeenAt))} ago</span>,
+      render: (row) => <span className="tnum text-[11px] text-muted-foreground">{formatAge(Math.max(0, data.generatedAt - row.lastSeenAt))}</span>,
     },
   ];
 

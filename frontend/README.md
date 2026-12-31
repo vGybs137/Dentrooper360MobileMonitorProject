@@ -2,7 +2,7 @@
 
 Local mock operations console. This package is a static Vite SPA using React, TanStack Router, TanStack Query, Tailwind and the existing monitoring design system.
 
-All data is produced by the seeded simulation engine behind `createMockProvider`. The console does not call Base44 or the Dentrooper 360 production systems.
+All data is produced by the seeded simulation engine behind `createMockProvider`. The console covers the full monitoring module set and 63 simulation scenarios. It does not call Base44 or the Dentrooper 360 production systems.
 
 ## Requirements
 

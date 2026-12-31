@@ -54,7 +54,7 @@ export function SourceHealthTable({ data, status }) {
                 <td className="tnum px-2 py-1.5 text-right text-muted-foreground">{formatNumber(Math.round(source.deliveryDelayMs / 1_000))} s</td>
                 <td className="tnum px-2 py-1.5 text-right text-muted-foreground">{formatPercent(source.samplingRate * 100, 0)}</td>
                 <td className="tnum px-2 py-1.5 text-right text-muted-foreground">{formatPercent(source.coveragePct, 0)}</td>
-                <td className="tnum px-2 py-1.5 text-right text-muted-foreground">{source.ageMs === null ? "Never" : `${formatAge(source.ageMs)} ago`}</td>
+                <td className="tnum px-2 py-1.5 text-right text-muted-foreground">{source.ageMs === null ? "Never" : formatAge(source.ageMs)}</td>
                 <td className="py-1.5 pl-2 text-right">
                   <StatusBadge state={STATE_TO_HEALTH[source.state] ?? "unknown"} label={TELEMETRY_SOURCE_STATE_LABEL[source.state] ?? source.state} />
                 </td>
