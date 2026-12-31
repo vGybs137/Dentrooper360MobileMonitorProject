@@ -47,6 +47,7 @@ Simulation uses one seeded mock provider and **63** scenarios. The mock provider
 - [`docs/architecture/REPOSITORY.md`](docs/architecture/REPOSITORY.md) — monorepo architecture
 - [`docs/monitoring/SYSTEM_OVERVIEW.md`](docs/monitoring/SYSTEM_OVERVIEW.md) — monitoring architecture and modules
 - [`docs/migration/BASE44_MIGRATION.md`](docs/migration/BASE44_MIGRATION.md) — Base44 extraction and independence work
+- [`docs/migration/IMPLEMENTATION_REPORT.md`](docs/migration/IMPLEMENTATION_REPORT.md) — foundation migration results
 - [`docs/security/DEPENDENCY_SECURITY.md`](docs/security/DEPENDENCY_SECURITY.md) — dependency audit assessment
 
 ## Later phases
