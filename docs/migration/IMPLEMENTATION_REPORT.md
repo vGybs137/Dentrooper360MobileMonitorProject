@@ -25,8 +25,9 @@ Backend, database, contracts and infrastructure directories contain documentatio
 | 9 | `9ed6a2b` | Record regression results, remaining limitations and technical debt |
 | 10 | `c1a0a74` | Record the stage 9 verification commit |
 | 11 | `3a8dee9` | Apply foundation acceptance corrections for CI, runtime, clinic health and fonts |
+| 12 | `98bbb58` | Record passing CI results and fail `npm test` if coverage drops below 175 tests |
 
-This report follows `3a8dee9` on `refactor/monorepo-foundation`.
+This report is on `refactor/monorepo-foundation`. The branch has not been merged to `main`.
 
 ## Architecture decisions
 
@@ -95,16 +96,18 @@ Local verification ran on Windows with Node.js 24.22.1 and discovered 18 files a
 
 The first push of this branch produced run [`52973940639`](https://github.com/vGybs137/Dentrooper360MobileMonitorProject/actions/runs/52973940639) on `c1a0a74`. The Ubuntu job failed at `npm test`. Type-check and production build were skipped.
 
-Correction commit `3a8dee9` produced run [`52976506283`](https://github.com/vGybs137/Dentrooper360MobileMonitorProject/actions/runs/52976506283) on `refactor/monorepo-foundation`. Both matrix jobs completed successfully:
+Correction commit `3a8dee9` produced run [`52976506283`](https://github.com/vGybs137/Dentrooper360MobileMonitorProject/actions/runs/52976506283). Both matrix jobs completed successfully, including Test, Type-check and Production build.
+
+Commit `98bbb58` produced run [`52977766840`](https://github.com/vGybs137/Dentrooper360MobileMonitorProject/actions/runs/52977766840). Both matrix jobs completed successfully:
 
 | Job | Test | Type-check | Production build | Job result |
 | --- | --- | --- | --- | --- |
-| `frontend (ubuntu-latest)` job `164024971396` | success | success | success | success |
-| `frontend (windows-latest)` job `164024971811` | success | success | success | success |
+| `frontend (ubuntu-latest)` job `164029157393` | success | success | success | success |
+| `frontend (windows-latest)` job `164029157117` | success | success | success | success |
 
-Lint, `npm ci` and `npm audit` also succeeded on both jobs. The run duration was 57 seconds. The only annotations were GitHub’s Node.js 20 deprecation warning for `actions/checkout@v4` and `actions/setup-node@v4`, which were forced onto Node.js 24.
+Lint, `npm ci` and `npm audit` also succeeded on both jobs. The run duration was 59 seconds. The only annotations were GitHub’s Node.js 20 deprecation warning for `actions/checkout@v4` and `actions/setup-node@v4`, which were forced onto Node.js 24.
 
-GitHub job logs require a signed-in session and were not transcribed here. The Ubuntu and Windows Test steps succeeded for the same discovery command that executed 175 tests locally on Windows. The current discovery script fails if fewer than 18 files or 175 passing tests are executed, so a later reduction in coverage cannot pass CI.
+GitHub job logs require a signed-in session and were not transcribed here. Local Windows `npm test` discovered 18 files and executed 175 passing tests. The same command now fails unless at least 18 files and 175 tests pass, so the successful Ubuntu and Windows Test steps for `98bbb58` confirm that coverage on both operating systems.
 
 ### Browser verification
 
