@@ -33,17 +33,17 @@ Explicitly out of scope (not implemented, not planned here): Phase 4 features, p
 ## 3. Architecture
 
 ```
-src/routes/_app/**                    screens (file-based routes, TanStack Router)
+frontend/src/routes/_app/**           screens (file-based routes, TanStack Router)
    │  reads view models through hooks only
    ▼
-src/context/MonitoringProvider.jsx    one provider instance, one live snapshot
+frontend/src/context/MonitoringProvider.jsx    one provider instance, one live snapshot
    │
    ▼
-src/hooks/useMonitoringQuery.js       provider read → TanStack Query cache
-src/hooks/useOverview.js
+frontend/src/hooks/useMonitoringQuery.js  provider read → TanStack Query cache
+frontend/src/hooks/useOverview.js
    │
    ▼
-src/lib/monitoring/provider.js        the only replaceable seam (mock ↔ HTTP)
+frontend/src/lib/monitoring/provider.js   the only replaceable seam (mock ↔ HTTP)
    │
    ├── engine.js                       stateful simulation (clock, buffers, incidents, scenarios)
    │      ├── catalog.js               synthetic estate (clinics, services, devices, accounts)
@@ -63,7 +63,7 @@ src/lib/monitoring/provider.js        the only replaceable seam (mock ↔ HTTP)
 Rules:
 
 1. Presentation never computes domain numbers. KPIs, charts and tables in one view read the same view model.
-2. `src/lib/monitoring/*` has no React and no DOM; it is testable in plain Node (`node:test`).
+2. `frontend/src/lib/monitoring/*` has no React and no DOM; it is testable in plain Node (`node:test`).
 3. Only `provider.js` knows how data is produced. Components never import the engine.
 4. Mock data is never hardcoded in components. The estate lives in `catalog.js`; event templates, scenarios and failure behaviour live in the engine.
 5. One snapshot, many views: an outage appears consistently in services, clinics, queues, sync, security, API, traces, crashes, logs and the live feed.

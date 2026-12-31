@@ -6,7 +6,7 @@ Date: 2026-12-31 · Scope: Phases 0–3 as built in this repository · Mode: rea
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Automated tests | `npm test` (`node --test src/lib/monitoring/__tests__/*.test.js`) | **166 tests, 166 pass, 0 fail** (before and after fixes) |
+| Automated tests | `npm test` from `frontend/` (`node --test src/lib/monitoring/__tests__/*.test.js`) | **166 tests, 166 pass, 0 fail** (before and after fixes) |
 | Linting | `npx eslint . --quiet` | **9 errors before, 0 after** (fixes below) |
 | Production build | `npm run build` (`vite build`) | **exit 0**, `dist/client` and `dist/server` emitted |
 | Type checking | none configured | **Not available** — the project is JavaScript with JSDoc typedefs; no `typescript` dependency or `tsc` script exists. Not run; outstanding limitation. |
@@ -58,9 +58,9 @@ Date: 2026-12-31 · Scope: Phases 0–3 as built in this repository · Mode: rea
 
 ## 4. Consolidated / superseded documents
 
-- `docs/ARCHITECTURE.md` → superseded by `SYSTEM_OVERVIEW.md` (kept as a pointer stub).
-- `docs/MONITORING_API.md` → superseded by `API_SPECIFICATION.md` + `DATA_CONTRACTS.md` (kept as a pointer stub).
-- `docs/PHASE2_REPORT.md`, `docs/PHASE3_REPORT.md` — kept unchanged as historical implementation reports.
+- `docs/monitoring/ARCHITECTURE.md` → superseded by `SYSTEM_OVERVIEW.md` (kept as a pointer stub).
+- `docs/monitoring/MONITORING_API.md` → superseded by `API_SPECIFICATION.md` + `DATA_CONTRACTS.md` (kept as a pointer stub).
+- `docs/history/PHASE2_REPORT.md`, `docs/history/PHASE3_REPORT.md` — kept unchanged as historical implementation reports.
 
 ## 5. Readiness conclusion
 

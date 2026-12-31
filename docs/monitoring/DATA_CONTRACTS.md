@@ -1,6 +1,6 @@
 # Data Contracts — Dentrooper 360 Monitor
 
-Authoritative record shapes, enums, identifiers and provenance. Source of truth in code: `src/lib/monitoring/contracts.js`, `src/lib/monitoring/metric-catalog.js`, `src/lib/monitoring/views/*.js`.
+Authoritative record shapes, enums, identifiers and provenance. Source of truth in code: `frontend/src/lib/monitoring/contracts.js`, `frontend/src/lib/monitoring/metric-catalog.js`, `frontend/src/lib/monitoring/views/*.js`.
 
 Conventions used throughout:
 
@@ -146,4 +146,4 @@ Regression: `id`, `metric`, `component`, `baseline`, `observed`, `sampleSize`, `
 
 ## 12. Provider operation map
 
-See `API_SPECIFICATION.md` §2 for the complete read surface. Every provider operation in `src/lib/monitoring/provider.js` maps 1:1 to one HTTP endpoint and returns the view model described in §11 and in the module views.
+See `API_SPECIFICATION.md` §2 for the complete read surface. Every provider operation in `frontend/src/lib/monitoring/provider.js` maps 1:1 to one HTTP endpoint and returns the view model described in §11 and in the module views.

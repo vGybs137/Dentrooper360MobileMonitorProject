@@ -84,7 +84,7 @@ component health ──> Incidents ─> incident events ─> live events / logs
 
 ### Rule
 
-The frontend view models in `src/lib/monitoring/views/*.js` currently perform both sets of calculations because the provider is a mock. In production, the backend performs the "backend" list and the HTTP provider returns the same view-model shapes unchanged, so components require no changes.
+The frontend view models in `frontend/src/lib/monitoring/views/*.js` currently perform both sets of calculations because the provider is a mock. In production, the backend performs the "backend" list and the HTTP provider returns the same view-model shapes unchanged, so components require no changes.
 
 ## 4. Consistency guarantees
 

@@ -1,6 +1,6 @@
 # API Specification — Dentrooper 360 Monitoring API (proposed)
 
-Contract for a separate backend implementer. It mirrors `src/lib/monitoring/provider.js` 1:1 so the HTTP provider can replace the mock without component changes. Base path: `/api/monitoring/v1`. All timestamps are epoch milliseconds (UTC). All responses are JSON.
+Contract for a separate backend implementer. It mirrors `frontend/src/lib/monitoring/provider.js` 1:1 so the HTTP provider can replace the mock without component changes. Base path: `/api/monitoring/v1`. All timestamps are epoch milliseconds (UTC). All responses are JSON.
 
 Authentication: `Authorization: Bearer <token>` on every request; 401 when missing/invalid, 403 when the caller is not an authorized internal user. CORS restricted to the console origin.
 

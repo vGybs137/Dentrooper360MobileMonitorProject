@@ -4,7 +4,7 @@ How to replace the simulated data with real telemetry APIs without changing the 
 
 ## 1. Provider abstraction
 
-The application reads all data through one object created in `src/context/MonitoringProvider.jsx`:
+The application reads all data through one object created in `frontend/src/context/MonitoringProvider.jsx`:
 
 ```js
 const [provider] = useState(() => createMockProvider({ seed: 20260101, tickMs: 2500 }));
@@ -32,7 +32,7 @@ The mock-specific controls and scenario picker must be gated on `provider.kind =
 
 ## 3. Steps to replace mock data
 
-1. Implement `src/lib/monitoring/http-provider.js` exporting `createHttpProvider({ baseUrl, getToken, EventSourceImpl })` with the same surface:
+1. Implement `frontend/src/lib/monitoring/http-provider.js` exporting `createHttpProvider({ baseUrl, getToken, EventSourceImpl })` with the same surface:
    - Each `get*` method issues `GET {baseUrl}/<path>` with the documented query params, encodes `filters`/`sort` as JSON or individual params, and returns the response body unchanged (the response shapes are the current view-model shapes).
    - `subscribe(listener)` opens `GET {baseUrl}/stream` (SSE); on `snapshot`/`heartbeat` events it updates `version` and notifies listeners.
    - `getSnapshot()` returns `{ version, lastTelemetryAt, paused: false, scenarioKey: null, customers: [] }` or the clients list is fetched once through a `getClinicsMonitor` call and cached.
@@ -81,10 +81,10 @@ The mock-specific controls and scenario picker must be gated on `provider.kind =
 
 ## 9. Production build requirements
 
-- `npm run build` (Vite) must succeed; the app is built for Cloudflare Workers through the Base44 platform.
-- No `process.env` or `VITE_*` secrets in client code; use server-side secrets for upstream credentials.
-- Keep `defaultSsr: false` in `src/start.js` (the console is an authenticated internal app).
-- Confirm `eslint . --quiet` is clean and `npm test` passes before publishing.
+- `npm run build` from `frontend/` must succeed. The console is a static SPA; nested routes need an `index.html` fallback on the host.
+- No secrets in client code. A future HTTP provider may read a public API base URL from `VITE_*`, but credentials stay on the backend.
+- The mock console currently runs with no authentication. Production authentication is a later backend phase and must not be replaced by an insecure local substitute.
+- Confirm lint, tests and the production build pass before publishing.
 
 ## 10. Privacy and security considerations
 

@@ -1,6 +1,6 @@
 # Metric Definitions — Dentrooper 360 Monitor
 
-Single source of truth: `src/lib/monitoring/metric-catalog.js` (`METRIC_DEFINITIONS`, 38 entries) plus the derived definitions below. Each entry is the contract a collector must satisfy; views must compute exactly these formulas.
+Single source of truth: `frontend/src/lib/monitoring/metric-catalog.js` (`METRIC_DEFINITIONS`, 38 entries) plus the derived definitions below. Each entry is the contract a collector must satisfy; views must compute exactly these formulas.
 
 Provenance column: **source** = already reported by Dentrooper 360 today; **derived** = computed from reported fields; **extension** = requires new production instrumentation. Nothing is presented as verified production data until the collector exists.
 
