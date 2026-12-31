@@ -22,7 +22,7 @@ Backend, database, contracts and infrastructure directories contain documentatio
 | 6 | `837f2cd` | Add repository standards, `checkJs` type checking and frontend CI |
 | 7 | `eb3205f` | Harden lint reporting, unused dependencies and npm audit findings |
 | 8 | `62ff853` | Correct clinic mobile ages, duplicate `ago` labels and stale console copy |
-| 9 | stage 9 documentation commit | Record regression results, remaining limitations and technical debt |
+| 9 | `9ed6a2b` | Record regression results, remaining limitations and technical debt |
 
 ## Architecture decisions
 
